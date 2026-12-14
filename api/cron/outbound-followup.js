@@ -44,7 +44,14 @@ Saludos,\n${SENDER_SIGNATURE}`,
   };
 }
 
+// Pausa comercial (dic 2026): no enviar nada mientras se define la nueva estrategia de ventas.
+export const OUTBOUND_PAUSADO = process.env.OUTBOUND_PAUSADO !== "false";
+
 export default async function handler(req, res) {
+  if (OUTBOUND_PAUSADO) {
+    console.log("[outbound-followup] pausado");
+    return res.status(200).json({ ok: true, pausado: true });
+  }
   const secret = process.env.CRON_SECRET;
   if (secret) {
     const auth = req.headers["authorization"] || "";
