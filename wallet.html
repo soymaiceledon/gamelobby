@@ -135,12 +135,12 @@ section.pad{padding:120px 0}
 .b1{grid-column:span 7;min-height:320px;background:radial-gradient(80% 90% at 100% 0%,rgba(0,171,235,.22),transparent 60%),var(--solid)}
 .b2{grid-column:span 5;background:radial-gradient(80% 90% at 100% 0%,rgba(201,0,135,.24),transparent 60%),var(--solid)}
 .b3,.b4,.b5{grid-column:span 4}
-.b6,.b7{grid-column:span 6}
+.b6,.b7,.b8{grid-column:span 4}
 .big{position:absolute;right:28px;top:26px;text-align:right;font-family:var(--disp);line-height:1}
 .big small{display:block;color:var(--muted);font:700 13px var(--body);margin-bottom:8px}
 .big strong{font-size:clamp(52px,6.4vw,84px)}
 .big em{display:block;font-style:normal;color:var(--ok);font:800 14px var(--body);margin-top:10px}
-@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 2}}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.b1,.b2,.b3,.b4,.b5,.b6,.b7,.b8{grid-column:span 2}}
 
 .dl{padding:130px 0;overflow:hidden;background:radial-gradient(60% 70% at 80% 50%,rgba(123,108,255,.22),transparent 70%),radial-gradient(40% 50% at 10% 80%,rgba(201,0,135,.2),transparent 70%),var(--ink2);position:relative}
 .dl .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
@@ -245,6 +245,41 @@ section.pad{padding:120px 0}
 .y{color:var(--ok)!important}
 @media(max-width:640px){.compare th,.compare td{padding:13px 11px;font-size:14px}}
 
+/* ===== Links de pago (infografía) ===== */
+.paywrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.paymock{position:relative;max-width:400px;margin:0 auto;width:100%}
+.paymock .bub{background:#1f2c34;border-radius:18px 18px 18px 6px;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.paymock .who{font:700 13px var(--body);color:#25d366;margin:0 4px 8px}
+.paylink{border-radius:14px;overflow:hidden;background:var(--solid);border:1px solid var(--line)}
+.paylink .top{padding:22px 20px;background:radial-gradient(90% 120% at 100% 0%,rgba(201,0,135,.55),transparent 60%),radial-gradient(90% 120% at 0% 100%,rgba(0,171,235,.45),transparent 60%),#15112e;display:flex;align-items:center;gap:14px}
+.paylink .gift{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:26px}
+.paylink .top small{display:block;color:rgba(255,255,255,.75);font:600 13px var(--body)}
+.paylink .top strong{display:block;font:700 34px var(--disp);line-height:1.05}
+.paylink .bot{padding:16px 20px;display:grid;gap:10px}
+.paylink .bot span{color:var(--muted);font-size:13px}
+.paylink .pay{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;font:800 15px var(--body);background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink))}
+.paylink .pay svg{width:18px;height:18px}
+.paymock .ok{position:absolute;right:-14px;bottom:-26px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(10,9,26,.92);border:1px solid rgba(46,229,157,.4);box-shadow:0 20px 50px -20px rgba(46,229,157,.5);backdrop-filter:blur(8px)}
+.paymock .ok i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(46,229,157,.15);color:var(--ok)}
+.paymock .ok i svg{width:20px;height:20px}
+.paymock .ok b{font:700 19px var(--disp);color:var(--ok)}
+.paymock .ok small{display:block;color:var(--muted);font-size:12px}
+.paysteps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:0;counter-reset:ps}
+.paysteps li{position:relative;display:grid;grid-template-columns:54px 1fr;gap:16px;padding-bottom:26px}
+.paysteps li:last-child{padding-bottom:0}
+.paysteps li::after{content:"";position:absolute;left:26px;top:54px;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--pink));opacity:.5}
+.paysteps li:last-child::after{display:none}
+.paysteps .n{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(0,171,235,.12);border:1px solid rgba(0,171,235,.35);color:var(--cyan)}
+.paysteps li:nth-child(2) .n{background:rgba(123,108,255,.14);border-color:rgba(123,108,255,.4);color:#a79dff}
+.paysteps li:nth-child(3) .n{background:rgba(201,0,135,.15);border-color:rgba(201,0,135,.4);color:#ff4fbf}
+.paysteps li:nth-child(4) .n{background:rgba(46,229,157,.12);border-color:rgba(46,229,157,.4);color:var(--ok)}
+.paysteps .n svg{width:26px;height:26px}
+.paysteps h3{font-size:21px;margin:4px 0 6px}
+.paysteps h3 em{font-style:normal;color:var(--dim);font-size:14px;margin-right:8px;letter-spacing:.08em}
+.paysteps p{color:var(--muted);font-size:15px}
+.usos{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.usos span{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:700 14px var(--body)}
+@media(max-width:900px){.paywrap{grid-template-columns:1fr;gap:64px}.paymock{order:2}.paymock .ok{right:6px}}
 .faq{max-width:840px}
 .tip{display:flex;gap:12px;align-items:flex-start;margin:-8px 0 26px;padding:14px 16px;border-radius:16px;background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.28);font-size:14px;color:var(--text);max-width:520px}
 .tip svg{flex:none;width:22px;height:22px;color:var(--xp);margin-top:1px}
@@ -260,6 +295,7 @@ details p{color:var(--muted);padding:0 0 24px;max-width:70ch}
 .final .inner{width:100%;padding-top:58vh}
 .final h2{font-size:clamp(54px,9vw,140px);line-height:.9}
 .final p{color:var(--muted);font-size:19px;margin:20px auto 32px;max-width:40ch}
+@media(max-width:860px){.final .inner{padding-top:62vh}footer{padding-bottom:120px}}
 
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--dim);font-size:13px;background:var(--ink)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
@@ -286,6 +322,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
     <a href="/" aria-label="GameLobby inicio"><img src="assets/logo-full-white.png" alt="GameLobby"></a>
     <nav>
       <a href="#beneficios">Beneficios</a>
+      <a href="#links-de-pago">Links de pago</a>
       <a href="#descargar">Cómo abrirla</a>
       <a href="#xp">XP</a>
       <a href="#faq">Preguntas</a>
@@ -383,6 +420,43 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2"/></svg></div>
         <h3>Misiones de marcas</h3><p>Escanea QR en eventos y torneos y gana recompensas extra.</p>
       </article>
+      <article class="tile b8 pk rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></div>
+        <h3>Links de pago</h3><p>Genera un link con un monto, compártelo y te pagan con su tarjeta. <a href="#links-de-pago" style="color:var(--cyan)">Ver cómo</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="panel alt" data-card="hide">
+<section class="pad" id="links-de-pago">
+  <div class="wrap paywrap">
+    <div class="rv">
+      <span class="eyebrow">Links de pago</span>
+      <h2>Que te paguen <span class="grad">con un link.</span></h2>
+      <p class="lead" style="color:var(--muted);font-size:19px;margin-top:18px">Generas un link con el monto, lo mandas por WhatsApp y la otra persona paga con su tarjeta de crédito o débito. El monto completo cae en tu Wallet. Así también recargas tu tarjeta con otra tarjeta.</p>
+      <ol class="paysteps">
+        <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg></span><div><h3><em>01</em>Creas tu link</h3><p>En tu Wallet eliges el monto y generas tu link de pago.</p></div></li>
+        <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><div><h3><em>02</em>Lo compartes</h3><p>Por WhatsApp, Instagram, mensaje o donde quieras.</p></div></li>
+        <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3><em>03</em>Te pagan con su tarjeta</h3><p>La otra persona abre el link y paga con su tarjeta de crédito o débito.</p></div></li>
+        <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></span><div><h3><em>04</em>Cae en tu Wallet</h3><p>Recibes el monto completo, listo para usar con tu Mastercard o en torneos.</p></div></li>
+      </ol>
+      <div class="usos" aria-label="Para qué sirve">
+        <span>🎁 Regalos de Navidad</span><span>🎂 Cumpleaños</span><span>💳 Recargar tu Wallet</span><span>🎮 Cobrarle a tu escuadra</span>
+      </div>
+    </div>
+    <div class="paymock rv" aria-hidden="true">
+      <div class="bub">
+        <div class="who">Player One</div>
+        <div class="paylink">
+          <div class="top"><span class="gift">🎁</span><div><small>Link de pago · Regalo de Navidad</small><strong>$25.00</strong></div></div>
+          <div class="bot"><span>Paga con tu tarjeta de crédito o débito. El monto llega directo a la Wallet GameLobby de Player One.</span>
+            <div class="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Pagar con tarjeta</div>
+          </div>
+        </div>
+      </div>
+      <div class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></i><div><b>+$25.00</b><small>Recibido en tu Wallet</small></div></div>
     </div>
   </div>
 </section>
@@ -513,6 +587,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
     <div class="head rv"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que todos preguntan</h2></div>
     <div class="faq">
       <details><summary>No me llegó el código de verificación, ¿qué hago?</summary><p>Revisa la carpeta de spam o correo no deseado de tu email: a veces el código cae ahí. Si lo encuentras, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada. Revisa también que escribiste bien tu correo en la app y espera un par de minutos antes de pedir otro código.</p></details>
+      <details><summary>¿Cómo recargo mi Wallet con otra tarjeta?</summary><p>Con un link de pago. En tu Wallet generas un link con el monto que quieres, lo compartes y quien lo abra paga con su tarjeta de crédito o débito. El monto completo cae en tu Wallet. Sirve para recargarte con tu propia tarjeta o para que alguien te mande un regalo.</p></details>
       <details><summary>¿Necesito una cuenta de banco?</summary><p>No. La Wallet GameLobby funciona sin cuenta bancaria. Solo necesitas tu cédula y un celular.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>Descargar la app y abrir tu Wallet es gratis. La emisión de la tarjeta tiene un cargo básico, que ves en la app antes de pedirla.</p></details>
       <details><summary>¿Dónde puedo usar la tarjeta?</summary><p>En compras en línea donde acepten Mastercard: tiendas de juegos, suscripciones, recargas y más.</p></details>
@@ -689,7 +764,7 @@ const POSES = {
   c3:    { d:{ x:.5,  y:0,   s:.95,  rx:.05,  ry:PI - .35,  rz:.06,  o:1 }, m:{ x:0, y:.5,  s:.72, rx:.05, ry:PI - .3,  rz:.04,  o:1 } },
   hide:  { d:{ x:.5,  y:0,   s:.6,   rx:0,    ry:PI,        rz:0,    o:0 }, m:{ x:0, y:.5,  s:.5,  rx:0,   ry:PI,      rz:0,    o:0 } },
   xp:    { d:{ x:.5,  y:0,   s:.6,   rx:0,    ry:PI,        rz:0,    o:0 }, m:{ x:0, y:.5,  s:.5,  rx:0,   ry:PI,      rz:0,    o:0 } },
-  final: { d:{ x:0,   y:.4,  s:1.0, rx:-.18, ry:2*PI - .25, rz:0,   o:1 }, m:{ x:0, y:.42, s:.85, rx:-.15, ry:2*PI - .2, rz:0,  o:1 } }
+  final: { d:{ x:0,   y:.4,  s:1.0, rx:-.18, ry:2*PI - .25, rz:0,   o:1 }, m:{ x:0, y:.66, s:.66, rx:-.15, ry:2*PI - .2, rz:0,  o:1 } }
 };
 
 async function start(){
