@@ -475,8 +475,8 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
       </div>
       <p class="tip" id="codigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>¿No te llegó el código de verificación?</b> Revisa la carpeta de <b>spam</b> o correo no deseado de tu email. Si está ahí, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada.</span></p>
       <div class="stores">
-        <a class="store" id="ios" href="#" data-ev="store_ios"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Descárgala en</small>App Store</span></a>
-        <a class="store" id="android" href="#" data-ev="store_android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12l-9.8 9.7c-.35-.2-.6-.6-.6-1.1V3.4c0-.5.25-.9.6-1.1z"/><path fill="#00f076" d="m16.8 8.6-3.4 3.4-9.8-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#ff3a44" d="m16.8 15.4-12 6.3c-.4.2-.9.2-1.2 0l9.8-9.7z"/><path fill="#ffd500" d="m20.4 10.5-3.6-1.9-3.4 3.4 3.4 3.4 3.6-1.9c.9-.5.9-1.5 0-2z"/></svg><span><small>Disponible en</small>Google Play</span></a>
+        <a class="store" id="ios" href="https://apps.apple.com/pa/app/gamelobby-wallet/id6736785205" data-ev="store_ios"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Descárgala en</small>App Store</span></a>
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.versatec.carddashgamer" data-ev="store_android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12l-9.8 9.7c-.35-.2-.6-.6-.6-1.1V3.4c0-.5.25-.9.6-1.1z"/><path fill="#00f076" d="m16.8 8.6-3.4 3.4-9.8-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#ff3a44" d="m16.8 15.4-12 6.3c-.4.2-.9.2-1.2 0l9.8-9.7z"/><path fill="#ffd500" d="m20.4 10.5-3.6-1.9-3.4 3.4 3.4 3.4 3.6-1.9c.9-.5.9-1.5 0-2z"/></svg><span><small>Disponible en</small>Google Play</span></a>
       </div>
       <div class="qrbox"><img src="assets/wallet-qr.svg" alt="Código QR para descargar la Wallet GameLobby">¿Estás en la compu? Escanea con tu celular y descárgala.</div>
     </div>
@@ -618,11 +618,19 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
 <div class="mcta" id="mcta"><a class="btn btn-main" href="#descargar" data-ev="sticky">Descárgala solo con tu cédula</a></div>
 
 <script>
+// Cola de Vercel Analytics: /_vercel/insights/script.js usa defer, así que
+// wallet_landing_view y wallet_cta se guardan en window.vaq hasta que cargue.
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script>
 // ===== Tiendas: URLs oficiales de la ficha de la app =====
-// iOS sin país (/us/ abre la tienda de EE. UU.): así cada quien cae en la App Store de su país.
-var IOS_URL = 'https://apps.apple.com/app/gamelobby-wallet/id6736785205';
+// iOS: vitrina de Panamá para el arranque de la campaña (evita el 301 de Apple hacia /us/).
+// La Wallet sigue disponible para Centroamérica; /pa/ solo elige la tienda de App Store.
+var IOS_URL = 'https://apps.apple.com/pa/app/gamelobby-wallet/id6736785205';
 var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.versatec.carddashgamer';
-// Provider token de App Store Connect (Analytics > Fuentes > Campañas). Con él, Apple atribuye descargas por campaña (ct).
+// Provider Token (pt) de App Store Connect. El lunes se pega aquí, entre las comillas, sin tocar la lógica.
+// Dónde copiarlo: App Store Connect → Analytics → Fuentes → Campañas.
+// Con pt + ct, Apple atribuye descargas por campaña. Si queda vacío, el enlace iOS sale sin pt.
 var APPLE_PT = '';
 (function(){
   var q = new URLSearchParams(location.search);
@@ -637,19 +645,57 @@ var APPLE_PT = '';
   // Android: Google Play pasa "referrer" a la app (Install Referrer API, Firebase y Play Console lo leen)
   var ref = Object.keys(utm).filter(function(k){ return utm[k]; }).map(function(k){ return k + '=' + encodeURIComponent(utm[k]); }).join('&');
   var andHref = ANDROID_URL + '&referrer=' + encodeURIComponent(ref);
-  // iOS: Apple atribuye con ct (campaña, máx. 40 caracteres) + pt (provider token)
-  var ct = [utm.utm_source, utm.utm_campaign, utm.utm_content].filter(Boolean).join('-').replace(/[^\w.-]+/g, '_').slice(0, 40);
+  // iOS: Apple atribuye con ct (máx. 40 caracteres) + pt (provider token).
+  // Si el total supera 40, se recorta primero utm_content y después utm_source,
+  // conservando utm_campaign completa (p. ej. billetera-lanzamiento-7d).
+  function appleCt(source, campaign, content){
+    function clean(v){ return String(v || '').replace(/[^\w.-]+/g, '_'); }
+    var src = clean(source), camp = clean(campaign), cnt = clean(content);
+    var full = [src, camp, cnt].filter(Boolean).join('-');
+    if (!full) return 'wallet';
+    if (full.length <= 40) return full;
+    if (camp && camp.length <= 40) {
+      var withSource = [src, camp].filter(Boolean).join('-');
+      if (withSource.length <= 40) {
+        if (!cnt) return withSource;
+        var room = 40 - withSource.length - 1;
+        return room > 0 ? withSource + '-' + cnt.slice(0, room) : withSource;
+      }
+      if (!src) return camp;
+      var srcRoom = 40 - camp.length - 1;
+      return srcRoom > 0 ? src.slice(0, srcRoom) + '-' + camp : camp;
+    }
+    return (camp || full).slice(0, 40);
+  }
+  var ct = appleCt(utm.utm_source, utm.utm_campaign, utm.utm_content);
   var iosHref = IOS_URL + '?ct=' + encodeURIComponent(ct) + '&mt=8' + (APPLE_PT ? '&pt=' + encodeURIComponent(APPLE_PT) : '');
   document.getElementById('ios').href = iosHref;
   document.getElementById('android').href = andHref;
   var ua = navigator.userAgent || '';
   var os = q.get('os') || (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? 'ios' : /Android/i.test(ua) ? 'android' : '');
-  function track(name, data){ try { if (typeof window.va === 'function') window.va('event', { name: name, data: data }); } catch(e){} }
-  track('wallet_landing_view', { os: os || 'desktop', src: q.get('utm_source') || '', camp: q.get('utm_campaign') || '' });
-  document.addEventListener('click', function(e){ var a = e.target.closest('[data-ev]'); if (a) track('wallet_cta', { where: a.dataset.ev, os: os || 'desktop', src: q.get('utm_source') || '' }); });
+  function utmPayload(base){
+    var data = base || {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function(k){
+      var v = q.get(k);
+      if (v) data[k] = String(v).slice(0, 100);
+    });
+    return data;
+  }
+  function track(name, data){
+    try {
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('event', { name: name, data: data });
+    } catch(e){}
+  }
+  track('wallet_landing_view', utmPayload({ os: os || 'desktop', src: q.get('utm_source') || '', camp: q.get('utm_campaign') || '' }));
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-ev]');
+    if (a) track('wallet_cta', utmPayload({ where: a.dataset.ev, os: os || 'desktop', src: q.get('utm_source') || '' }));
+  });
   if (q.get('descargar') === '1') { if (os === 'ios') location.replace(iosHref); else if (os === 'android') location.replace(andHref); }
 })();
-
+</script>
+<script>
 (function(){
   var m = document.getElementById('marq'); m.innerHTML += m.innerHTML + m.innerHTML;
   var nav = document.getElementById('nav'), cta = document.getElementById('mcta'), dl = document.getElementById('descargar');
