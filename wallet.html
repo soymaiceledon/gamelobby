@@ -109,6 +109,12 @@ main,header,footer{position:relative;z-index:1}
 .notif small{display:block;color:var(--muted);font-size:13px}
 .notif .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(46,229,157,.15);color:var(--ok)}
 .notif .dot svg{width:22px;height:22px}
+.notif .dot.mcd{background:#fff}
+.notif .dot .mc{width:30px;height:auto}
+.pill .mc{width:26px;height:auto}
+.ico.mci{background:#fff}
+.ico.mci .mc{width:34px;height:auto}
+.compare .mc{display:inline-block;vertical-align:middle;width:30px;height:auto;margin-right:8px}
 @media(max-width:860px){.chap{min-height:auto;padding:44vh 0 8vh}.chap .copy{padding:26px}}
 
 .panel{background:var(--ink);position:relative}
@@ -156,7 +162,7 @@ section.pad{padding:120px 0}
 @media(min-width:1024px){.qrbox{display:flex}}
 
 .phone{position:relative;width:min(330px,80vw);aspect-ratio:9/19.2;margin:0 auto;border-radius:48px;padding:12px;background:linear-gradient(160deg,#2b2750,#0d0b1d);box-shadow:0 0 0 2px rgba(255,255,255,.08),0 60px 120px -30px rgba(123,108,255,.6),0 30px 80px -30px rgba(201,0,135,.6);transform:perspective(1200px) rotateY(-14deg) rotateX(6deg);transition:transform .4s}
-.phone:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg)}
+@media(hover:hover){.phone:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg)}}
 .screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0a0918}
 .notch{position:absolute;top:10px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000;z-index:3}
 .app{position:absolute;inset:0;padding:52px 18px 18px;display:flex;flex-direction:column;gap:12px;transition:opacity .5s,transform .5s}
@@ -181,7 +187,9 @@ section.pad{padding:120px 0}
 .tx em.x{color:var(--xp)}
 .pbtn{margin-top:auto;padding:13px;border-radius:14px;text-align:center;font-weight:800;font-size:14px;background:linear-gradient(100deg,var(--cyan),var(--pink))}
 .dots{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:all .3s}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:all .3s;cursor:pointer;position:relative}
+.dots i::after{content:"";position:absolute;inset:-10px}
+.phone{touch-action:pan-y}
 .dots i.on{width:26px;border-radius:5px;background:var(--cyan)}
 @media(max-width:900px){.dl .wrap{grid-template-columns:1fr}.phone{transform:none;margin:20px auto 30px}}
 
@@ -203,10 +211,19 @@ section.pad{padding:120px 0}
 .note{font-size:13px;color:var(--dim);margin-top:24px}
 @media(max-width:900px){.xpwrap{grid-template-columns:1fr}}
 
-.loot{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 26px;margin:0 -4vw;scrollbar-width:none}
+.loot{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:4vw;padding:6px 4vw 26px;margin:0 -4vw;scrollbar-width:none}
+.lootnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px}
+.lootnav .ldots{display:flex;gap:8px}
+.lootnav .ldots i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:all .3s}
+.lootnav .ldots i.on{width:26px;border-radius:5px;background:var(--xp)}
+.lootnav .arr{display:flex;gap:10px}
+.lootnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.lootnav button:hover{background:rgba(255,255,255,.12)}
+.lootnav button[disabled]{opacity:.35;cursor:default}
+.lootnav svg{width:22px;height:22px}
 .loot::-webkit-scrollbar{display:none}
 .lc{flex:0 0 min(320px,78vw);scroll-snap-align:start;border-radius:26px;padding:28px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}
-.lc:hover{transform:translateY(-6px) rotate(-1deg)}
+@media(hover:hover){.lc:hover{transform:translateY(-6px) rotate(-1deg)}}
 .lc .k{font:700 60px var(--disp);line-height:.9}
 .lc .k small{display:block;font:700 15px var(--body);color:rgba(255,255,255,.72);margin-top:10px}
 .lc h3{font-size:22px}
@@ -278,7 +295,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
 <section class="hero" data-card="hero">
   <div class="wrap">
     <div class="copy">
-      <span class="pill"><i></i>Wallet GameLobby · Tarjeta Mastercard</span>
+      <span class="pill"><i></i>Wallet GameLobby · Tarjeta Mastercard <img class="mc" src="assets/mastercard-symbol.svg" alt="Mastercard" width="26" height="16"></span>
       <h1><span class="l"><span>Tu juego</span></span><span class="l"><span class="grad">ahora paga.</span></span></h1>
       <p class="lead">Cobra tus premios al instante, entra a torneos, compra en línea con tu <b>tarjeta Mastercard</b> y suma <b>XP</b> cada vez que juegas.</p>
       <div class="cta">
@@ -312,7 +329,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
       <span class="num">02 · USAS</span>
       <h2>Lo gastas con tu <span class="grad">Mastercard.</span></h2>
       <p>Pases de batalla, recargas, juegos y suscripciones: compra en línea donde acepten Mastercard o úsalo para entrar al siguiente torneo.</p>
-      <div class="notif"><span class="dot" style="background:rgba(0,171,235,.15);color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><div><b>−$4.99</b><small>Compra en línea · Pase de batalla</small></div></div>
+      <div class="notif"><span class="dot mcd"><img class="mc" src="assets/mastercard-symbol.svg" alt="Mastercard" width="39" height="24"></span><div><b>−$4.99</b><small>Compra en línea · Pase de batalla</small></div></div>
     </div></div>
   </section>
   <section class="chap" data-card="c3">
@@ -340,7 +357,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
         <h3>Premios al instante</h3><p>Ganas y cobras en el momento, directo en tu Wallet.</p>
       </article>
       <article class="tile b2 pk rv">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <div class="ico mci"><img class="mc" src="assets/mastercard-symbol.svg" alt="Mastercard" width="39" height="24"></div>
         <h3>Tarjeta Mastercard</h3><p>Tu tarjeta para comprar en línea: juegos, recargas y suscripciones.</p>
       </article>
       <article class="tile b3 rv">
@@ -457,6 +474,13 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
       <article class="lc l4"><span class="cost">XP</span><div class="k">Eventos<small>acceso y experiencias</small></div><div><h3>Entradas y zonas VIP</h3><p>Prioridad en eventos GameLobby y finales presenciales.</p></div></article>
       <article class="lc l5"><span class="cost">XP</span><div class="k">Torneos<small>inscripciones con XP</small></div><div><h3>Juega sin pagar entrada</h3><p>Usa tu XP para inscribirte a torneos con premio.</p></div></article>
     </div>
+    <div class="lootnav" aria-label="Navegación de la Loot Shop">
+      <div class="ldots" id="ldots" aria-hidden="true"></div>
+      <div class="arr">
+        <button type="button" id="lprev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="lnext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -470,7 +494,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
       <thead><tr><th scope="col"></th><th scope="col">Billetera común</th><th scope="col">Wallet GameLobby</th></tr></thead>
       <tbody>
         <tr><th scope="row">Abrirla con tu cédula</th><td class="y">Sí</td><td class="y">Sí</td></tr>
-        <tr><th scope="row">Tarjeta para comprar en línea</th><td>Depende</td><td>Mastercard</td></tr>
+        <tr><th scope="row">Tarjeta para comprar en línea</th><td>Depende</td><td><img class="mc" src="assets/mastercard-symbol.svg" alt="" width="39" height="24">Mastercard</td></tr>
         <tr><th scope="row">Cobrar premios de torneos</th><td>No</td><td>Al instante</td></tr>
         <tr><th scope="row">Pagar inscripciones a torneos</th><td>No</td><td>Con un toque</td></tr>
         <tr><th scope="row">XP por jugar y pagar</th><td>No</td><td>Sí, con niveles</td></tr>
@@ -556,11 +580,33 @@ var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.versatec.ca
     document.getElementById('lvB').style.width = L[i].w + '%';
     document.getElementById('lvP').innerHTML = L[i].p.map(function(x){ return '<li>' + x + '</li>'; }).join(''); }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ set(+t.dataset.i); }); }); set(0);
-  var apps = document.querySelectorAll('.app'), dots = document.querySelectorAll('.dots i'), k = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function(){
-    k = (k + 1) % apps.length;
-    apps.forEach(function(a,j){ a.classList.toggle('off', j !== k); }); dots.forEach(function(d,j){ d.classList.toggle('on', j === k); });
-  }, 2600);
+  var apps = document.querySelectorAll('.app'), dots = document.querySelectorAll('.dots i'), k = 0, timer = null;
+  function show(n){ k = (n + apps.length) % apps.length;
+    apps.forEach(function(a,j){ a.classList.toggle('off', j !== k); }); dots.forEach(function(d,j){ d.classList.toggle('on', j === k); }); }
+  function auto(){ clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function(){ show(k + 1); }, 2600); }
+  dots.forEach(function(d,j){ d.addEventListener('click', function(){ show(j); auto(); }); });
+  var ph = document.querySelector('.phone'), sx = 0, sy = 0;
+  if (ph){
+    ph.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    ph.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(k + (dx < 0 ? 1 : -1)); auto(); } }, { passive: true });
+  }
+  auto();
+  // Loot Shop: flechas y puntos (además del deslizamiento táctil)
+  var lt = document.querySelector('.loot'), lc = lt ? lt.querySelectorAll('.lc') : [], ld = document.getElementById('ldots'),
+      lp = document.getElementById('lprev'), ln = document.getElementById('lnext');
+  if (lt && lc.length){
+    ld.innerHTML = Array.prototype.map.call(lc, function(){ return '<i></i>'; }).join('');
+    var li = ld.querySelectorAll('i');
+    function step(){ return lc.length > 1 ? lc[1].offsetLeft - lc[0].offsetLeft : lt.clientWidth; }
+    function upd(){ var max = lt.scrollWidth - lt.clientWidth, n = Math.round(lt.scrollLeft / step());
+      if (lt.scrollLeft >= max - 4) n = lc.length - 1;
+      li.forEach(function(d,j){ d.classList.toggle('on', j === n); });
+      lp.disabled = lt.scrollLeft <= 4; ln.disabled = lt.scrollLeft >= max - 4; }
+    lp.addEventListener('click', function(){ lt.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    ln.addEventListener('click', function(){ lt.scrollBy({ left: step(), behavior: 'smooth' }); });
+    lt.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
 })();
 </script>
 
@@ -589,7 +635,12 @@ function drawFront(logo){
   g.font = '700 26px Manrope, sans-serif'; g.fillStyle = 'rgba(255,255,255,.88)'; g.fillText('PLAYER ONE', 70, 560);
   g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '700 18px Manrope, sans-serif'; g.fillText('NIVEL', 420, 530);
   g.fillStyle = '#ffc93c'; g.font = '700 30px "Chakra Petch", sans-serif'; g.fillText('LEYENDA', 420, 562);
-  g.fillStyle = '#fff'; g.font = 'italic 800 34px Manrope, sans-serif'; g.textAlign = 'right'; g.fillText('mastercard', 955, 575);
+  // Símbolo oficial de Mastercard (rojo #EB001B, amarillo #F79E1B, intersección #FF5F00)
+  { const r = 44, cy = 548, xr = 852, xy = xr + r * 1.25;
+    g.fillStyle = '#EB001B'; g.beginPath(); g.arc(xr, cy, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#F79E1B'; g.beginPath(); g.arc(xy, cy, r, 0, Math.PI * 2); g.fill();
+    g.save(); g.beginPath(); g.arc(xy, cy, r, 0, Math.PI * 2); g.clip();
+    g.fillStyle = '#FF5F00'; g.beginPath(); g.arc(xr, cy, r, 0, Math.PI * 2); g.fill(); g.restore(); }
   return c;
 }
 function drawBack(){
