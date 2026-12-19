@@ -246,6 +246,9 @@ section.pad{padding:120px 0}
 @media(max-width:640px){.compare th,.compare td{padding:13px 11px;font-size:14px}}
 
 .faq{max-width:840px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin:-8px 0 26px;padding:14px 16px;border-radius:16px;background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.28);font-size:14px;color:var(--text);max-width:520px}
+.tip svg{flex:none;width:22px;height:22px;color:var(--xp);margin-top:1px}
+.tip b{color:var(--xp)}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:800 19px var(--body)}
 summary::-webkit-details-marker{display:none}
@@ -396,6 +399,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
         <div><b>2</b><span>Escanea tu cédula<small>Verificas tu identidad desde el celular</small></span></div>
         <div><b>3</b><span>Activa tu Mastercard y juega<small>Recarga saldo y entra a tu primer torneo</small></span></div>
       </div>
+      <p class="tip" id="codigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>¿No te llegó el código de verificación?</b> Revisa la carpeta de <b>spam</b> o correo no deseado de tu email. Si está ahí, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada.</span></p>
       <div class="stores">
         <a class="store" id="ios" href="#" data-ev="store_ios"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Descárgala en</small>App Store</span></a>
         <a class="store" id="android" href="#" data-ev="store_android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12l-9.8 9.7c-.35-.2-.6-.6-.6-1.1V3.4c0-.5.25-.9.6-1.1z"/><path fill="#00f076" d="m16.8 8.6-3.4 3.4-9.8-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#ff3a44" d="m16.8 15.4-12 6.3c-.4.2-.9.2-1.2 0l9.8-9.7z"/><path fill="#ffd500" d="m20.4 10.5-3.6-1.9-3.4 3.4 3.4 3.4 3.6-1.9c.9-.5.9-1.5 0-2z"/></svg><span><small>Disponible en</small>Google Play</span></a>
@@ -508,6 +512,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que todos preguntan</h2></div>
     <div class="faq">
+      <details><summary>No me llegó el código de verificación, ¿qué hago?</summary><p>Revisa la carpeta de spam o correo no deseado de tu email: a veces el código cae ahí. Si lo encuentras, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada. Revisa también que escribiste bien tu correo en la app y espera un par de minutos antes de pedir otro código.</p></details>
       <details><summary>¿Necesito una cuenta de banco?</summary><p>No. La Wallet GameLobby funciona sin cuenta bancaria. Solo necesitas tu cédula y un celular.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>Descargar la app y abrir tu Wallet es gratis. La emisión de la tarjeta tiene un cargo básico, que ves en la app antes de pedirla.</p></details>
       <details><summary>¿Dónde puedo usar la tarjeta?</summary><p>En compras en línea donde acepten Mastercard: tiendas de juegos, suscripciones, recargas y más.</p></details>
