@@ -235,7 +235,10 @@ export default async function handler(req, res) {
       const wr = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
+        // El Sheet no tiene columnas de teléfono ni equipo: en solicitudes de tarjeta van en "Interés".
+        body: JSON.stringify(lead.type === "wallet_card"
+          ? { ...lead, interest: `Tarjeta Wallet · ${lead.os === "ios" ? "iPhone" : "Android"} · ${lead.phone}` }
+          : lead),
       });
       console.log("[lead] webhook response", { status: wr.status, ok: wr.ok });
     } catch (e) {

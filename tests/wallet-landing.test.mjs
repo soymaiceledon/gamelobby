@@ -64,6 +64,19 @@ test("la solicitud guarda todos los datos con UTM y confirma sin enlace de desca
   assert.doesNotMatch(mails[0].text + mails[0].html, /apps\.apple|play\.google|undefined|null/);
 });
 
+test("el Sheet recibe teléfono y equipo en la columna Interés", async () => {
+  process.env.LEAD_WEBHOOK_URL = "https://sheet.test";
+  let row; const base = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (url === "https://sheet.test") { row = JSON.parse(opts.body); return { ok: true, status: 200 }; }
+    return base(url, opts);
+  };
+  await run(lead, "POST", ana);
+  delete process.env.LEAD_WEBHOOK_URL;
+  assert.equal(row.interest, "Tarjeta Wallet · Android · +507 6000 0000");
+  assert.equal(JSON.parse(db.list[0]).interest, null);
+});
+
 test("faltan país, teléfono o sistema: 400 y no se guarda", async () => {
   for (const bad of [{ country: "" }, { phone: "123" }, { os: "windows" }]) {
     assert.equal((await run(lead, "POST", { ...ana, ...bad })).code, 400);
