@@ -11,6 +11,8 @@
 //
 // Los leads quedan en las listas Redis: leads:waitlist y leads:b2b
 
+import { buildWalletRequestEmail } from "../lib/wallet-card.js";
+
 // Busca una variable de entorno por sufijo, ignorando el prefijo que añada
 // la integración (KV_, UPSTASH_REDIS_, REGISTROS_KV_, etc.).
 function findEnv(suffix) {
@@ -32,6 +34,7 @@ function buildWelcome(lead) {
   const from = lead.company ? ` desde ${lead.company}` : "";
   const fromHtml = lead.company ? ` desde ${esc(lead.company)}` : "";
 
+  if (lead.type === "wallet_card") return buildWalletRequestEmail(lead);
   if (lead.type === "organizer") {
     const comm = lead.community
       ? `Recibimos el registro de ${lead.community} como Comunidad Fundadora de GameLobby.`
@@ -40,7 +43,7 @@ function buildWelcome(lead) {
       ? `Recibimos el registro de <strong>${esc(lead.community)}</strong> como Comunidad Fundadora de GameLobby.`
       : `Recibimos el registro de tu comunidad como Comunidad Fundadora de GameLobby.`;
     const p2 = "Como Comunidad Fundadora tendrás tu propio lobby en gamelobby.gg, con rooms de tus juegos y modos, inscripciones, brackets, chat, juez, streaming y cobros en un solo lugar. Para las fundadoras es gratis y sin comisiones por tus torneos (solo aplican los cargos básicos de la Wallet, como la emisión de tarjeta).";
-    const p3 = "En los próximos días te escribimos para una llamada corta, para darte tu lobby y armar tu torneo de lanzamiento. Mientras tanto, descarga la Wallet GameLobby (App Store y Google Play) en https://www.gamelobby.live/wallet: con ella se cobran las inscripciones y se pagan los premios, sin efectivo.";
+    const p3 = "En los próximos días te escribimos para una llamada corta, para darte tu lobby y armar tu torneo de lanzamiento. Mientras tanto, solicita tu Wallet GameLobby (iPhone y Android) en https://www.gamelobby.live/wallet: con ella se cobran las inscripciones y se pagan los premios, sin efectivo.";
     const p4 = "Si quieres adelantar, responde este correo con el juego, el día y la hora en que juega tu comunidad.";
     return {
       subject: "Tu comunidad ya está registrada en GameLobby",
@@ -143,7 +146,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, stored: false });
   }
 
-  const VALID_TYPES = ["b2b", "organizer", "glx_sponsor", "investor", "xp_fan", "xp_press", "xp_creator"];
+  const VALID_TYPES = ["b2b", "organizer", "glx_sponsor", "investor", "xp_fan", "xp_press", "xp_creator", "wallet_card"];
   const type = VALID_TYPES.includes(body.type) ? body.type : "waitlist";
   const name = String(body.name || "").trim().slice(0, 200);
   const company = String(body.company || "").trim().slice(0, 200);
@@ -161,10 +164,15 @@ export default async function handler(req, res) {
   const scale = String(body.scale || "").trim().slice(0, 60);
   const experiences = String(body.experiences || "").trim().slice(0, 400);
   const consentMarketing = body.consentMarketing === true || body.consentMarketing === "true";
+  const os = ["ios", "android"].includes(body.os) ? body.os : null;
   const attr = (v) => String(v || "").trim().slice(0, 100) || null;
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!name || !emailOk) {
+    return res.status(400).json({ ok: false, error: "invalid_input" });
+  }
+  // Solicitud de tarjeta: sin país, teléfono y sistema no se puede enviar la descarga correcta.
+  if (type === "wallet_card" && (!country || !os || phone.replace(/\D/g, "").length < 7)) {
     return res.status(400).json({ ok: false, error: "invalid_input" });
   }
 
@@ -176,6 +184,7 @@ export default async function handler(req, res) {
     consentMarketing,
     utm_source: attr(body.utm_source), utm_medium: attr(body.utm_medium),
     utm_campaign: attr(body.utm_campaign), utm_content: attr(body.utm_content),
+    ...(type === "wallet_card" ? { os, utm_term: attr(body.utm_term) } : {}),
     page: attr(body.page),
     ts: new Date().toISOString(),
     ua: req.headers["user-agent"] || null,
@@ -207,6 +216,8 @@ export default async function handler(req, res) {
       } else {
         const r = await kvCall(["RPUSH", `leads:${type}`, JSON.stringify(lead)]);
         stored = r.ok;
+        // Si no se guardó, se libera el correo: el reintento no debe pasar por duplicado.
+        if (!r.ok) await kvCall(["SREM", `leads:idx:${type}`, email.toLowerCase()]);
       }
     } catch (e) {
       console.error("[lead] KV error", e);

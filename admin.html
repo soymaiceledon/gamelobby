@@ -106,14 +106,15 @@
     <header>
       <div>
         <div class="brand">Game<span>Lobby</span> · Leads</div>
-        <div class="sub">Captura desde la landing — waitlist Wallet, B2B marcas, organizadores, sponsors GLX, inversionistas y solicitudes de Media Kit</div>
+        <div class="sub">Captura desde la landing — solicitudes de tarjeta, waitlist Wallet, B2B marcas, organizadores, sponsors GLX, inversionistas y solicitudes de Media Kit</div>
       </div>
       <button class="btn btn--ghost" id="logout">Salir</button>
     </header>
 
     <div class="toolbar">
       <div class="tabs">
-        <button class="tab active" data-type="waitlist">Waitlist</button>
+        <button class="tab active" data-type="wallet_card">Tarjeta Wallet</button>
+        <button class="tab" data-type="waitlist">Waitlist</button>
         <button class="tab b2b" data-type="b2b">B2B / Marcas</button>
         <button class="tab org" data-type="organizer">Organizadores</button>
         <button class="tab glx" data-type="glx_sponsor">GLX Sponsors</button>
@@ -126,6 +127,7 @@
       <input class="search" id="search" type="text" placeholder="Buscar nombre o email…">
       <div class="spacer"></div>
       <span class="count" id="count"></span>
+      <button class="btn" id="sendAll">Enviar descarga a pendientes</button>
       <button class="btn btn--ghost" id="refresh">Refrescar</button>
       <button class="btn btn--ghost" id="copy">Copiar emails</button>
       <button class="btn btn--ghost" id="csv">Exportar CSV</button>
@@ -146,7 +148,7 @@
 <script>
 (function(){
   var KEY='gl_admin_token', tok=localStorage.getItem(KEY)||'';
-  var type='waitlist', all=[], shown=[];
+  var type='wallet_card', all=[], shown=[];
   var $=function(s){return document.querySelector(s)};
 
   function showApp(on){ $('#gate').classList.toggle('hidden',on); $('#app').classList.toggle('hidden',!on); }
@@ -215,18 +217,20 @@
   }
 
   function render(){
-    var b2b = type==='b2b', org = type==='organizer', glx = type==='glx_sponsor', mk = type==='media_kit', inv = type==='investor';
+    var b2b = type==='b2b', org = type==='organizer', glx = type==='glx_sponsor', mk = type==='media_kit', inv = type==='investor', wc = type==='wallet_card';
+    $('#sendAll').classList.toggle('hidden', !wc);
     var head = '<th style="width:160px">Fecha</th><th>Nombre</th>';
     if(b2b) head += '<th>Empresa</th><th>Email</th><th>Interés</th>';
     else if(org) head += '<th>Comunidad</th><th>País</th><th>Email</th><th>Categoría</th>';
     else if(glx) head += '<th>Empresa</th><th>Categoría</th><th>Email</th><th>País</th><th>Objetivo</th><th>Escala</th>';
     else if(mk) head += '<th>Empresa</th><th>Email</th><th>Teléfono</th><th>Temperatura</th><th>Actividad</th>';
     else if(inv) head += '<th>Fondo/Firma</th><th>Rol</th><th>Email</th><th>Tipo</th><th>Mensaje</th>';
+    else if(wc) head += '<th>País</th><th>Teléfono</th><th>Email</th><th>Equipo</th><th>Descarga</th>';
     else head += '<th>País</th><th>Email</th><th>Interés</th>';
     $('#thRow').innerHTML = head + '<th style="width:56px"></th>';
     var items=filtered(); shown=items;
     $('#count').innerHTML='<b>'+items.length+'</b> '+(items.length===1?'lead':'leads');
-    var label = b2b?'B2B':org?'Organizadores':glx?'GLX Sponsors':mk?'Media Kit':inv?'Inversionistas':'Waitlist';
+    var label = b2b?'B2B':org?'Organizadores':glx?'GLX Sponsors':mk?'Media Kit':inv?'Inversionistas':wc?'Tarjeta Wallet':'Waitlist';
     if(!all.length){ setState('Aún no hay leads en <b>'+label+'</b>. Cuando alguien envíe el formulario aparecerá aquí.'); return; }
     setState('');
     $('#rows').innerHTML=items.map(function(l,i){
@@ -241,12 +245,40 @@
         cells += '<td>'+strong(l.company)+'</td><td class="em">'+mailto(l.email)+'</td><td>'+tg(l.phone)+'</td><td>'+mkTempPill(l)+'</td><td>'+mkActivity(l,i)+'</td>';
       } else if(inv){
         cells += '<td>'+strong(l.company)+'</td><td>'+tg(l.jobTitle)+'</td><td class="em">'+mailto(l.email)+'</td><td>'+tg(l.interest)+'</td><td>'+tg(l.message)+'</td>';
+      } else if(wc){
+        cells += '<td>'+tg(l.country)+'</td><td>'+tg(l.phone)+'</td><td class="em">'+mailto(l.email)+'</td><td>'+tg(l.os==='ios'?'iPhone':'Android')+'</td><td>'+walletCell(l,i)+'</td>';
       } else {
         cells += '<td>'+tg(l.country)+'</td><td class="em">'+mailto(l.email)+'</td><td>'+tg(l.interest)+'</td>';
       }
       cells += '<td><button class="del" data-i="'+i+'" title="Borrar lead">&#128465;</button></td>';
       return '<tr>'+cells+'</tr>';
     }).join('');
+  }
+
+  function walletCell(l,i){
+    return '<div class="mk-activity">'+(l.downloadSentAt
+      ? '<span class="mk-badge mk-badge--ok">Enviada · '+esc(fmt(l.downloadSentAt))+'</span><button class="mk-reply-btn" type="button" data-wallet-send="'+i+'">Reenviar</button>'
+      : '<span class="mk-badge">Pendiente</span><button class="mk-reply-btn" type="button" data-wallet-send="'+i+'">Enviar descarga</button>')+'</div>';
+  }
+
+  // Envía en tandas de 10 y muestra el avance en la tabla.
+  async function sendWallet(leads, resend){
+    var btn=$('#sendAll'), failed=0; btn.disabled=true;
+    try{
+      for(var i=0;i<leads.length;i+=10){
+        var res=await fetch('/api/leads',{method:'POST',
+          headers:{'Content-Type':'application/json','x-admin-token':tok},
+          body:JSON.stringify({action:'send_wallet',resend:!!resend,emails:leads.slice(i,i+10).map(function(l){return l.email})})});
+        var data=await res.json().catch(function(){return {}});
+        if(!data.ok){ alert('No se pudo enviar: '+(data.error||res.status)); break; }
+        leads.forEach(function(l){ var t=data.sent[String(l.email).toLowerCase()]; if(t) l.downloadSentAt=t; });
+        failed+=data.failed.length;
+        if(type==='wallet_card') render();
+        if(data.failed.length===Math.min(10,leads.length-i)) break; // nada sale: no insistir
+      }
+      if(failed) alert('No salieron '+failed+' correos. Siguen como estaban; inténtalo de nuevo más tarde.');
+    }catch(e){ alert('Error de conexión al enviar. Refresca para ver cuáles salieron.'); }
+    btn.disabled=false;
   }
 
   async function markReplied(i){
@@ -277,8 +309,8 @@
   }
 
   function toCSV(){
-    var rows=[['fecha','nombre','cargo','empresa','categoria_empresa','comunidad','link','pais','email','telefono','interes','categoria','objetivo','escala','experiencias','mensaje','estado','tipo']].concat(filtered().map(function(l){
-      return [l.ts||'',l.name||'',l.jobTitle||'',l.company||'',l.companyCategory||'',l.community||'',l.link||'',l.country||'',l.email||'',l.phone||'',l.interest||'',l.category||'',l.goals||'',l.scale||'',l.experiences||'',l.message||'',l.status||'',l.type||type];
+    var rows=[['fecha','nombre','cargo','empresa','categoria_empresa','comunidad','link','pais','email','telefono','interes','categoria','objetivo','escala','experiencias','mensaje','estado','tipo','equipo','descarga_enviada']].concat(filtered().map(function(l){
+      return [l.ts||'',l.name||'',l.jobTitle||'',l.company||'',l.companyCategory||'',l.community||'',l.link||'',l.country||'',l.email||'',l.phone||'',l.interest||'',l.category||'',l.goals||'',l.scale||'',l.experiences||'',l.message||'',l.status||'',l.type||type,l.os||'',l.downloadSentAt||''];
     }));
     return rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
   }
@@ -288,9 +320,18 @@
   $('#tok').addEventListener('keydown',function(e){ if(e.key==='Enter')$('#enter').click(); });
   $('#logout').onclick=function(){ localStorage.removeItem(KEY); tok=''; all=[]; $('#tok').value=''; showApp(false); };
   $('#refresh').onclick=load;
+  $('#sendAll').onclick=function(){
+    var p=filtered().filter(function(l){return !l.downloadSentAt});
+    if(!p.length){ alert('No hay solicitudes pendientes.'); return; }
+    if(confirm('¿Enviar el enlace de descarga a '+p.length+(p.length===1?' persona':' personas')+'?')) sendWallet(p,false);
+  };
   $('#search').addEventListener('input',render);
   $('#rows').addEventListener('click',function(e){
     var b=e.target.closest('.del'); if(b){ delRow(+b.dataset.i); return; }
+    var w=e.target.closest('[data-wallet-send]'); if(w){
+      var l=shown[+w.dataset.walletSend];
+      if(l&&confirm((l.downloadSentAt?'¿Reenviar':'¿Enviar')+' el enlace de descarga a '+l.email+'?')){ w.disabled=true; sendWallet([l],!!l.downloadSentAt); }
+      return; }
     var r=e.target.closest('[data-mk-reply]'); if(r){ markReplied(+r.dataset.mkReply); return; }
   });
   document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){

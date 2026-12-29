@@ -1,184 +1,141 @@
-// Atribución y medición de /wallet: cola de Vercel Analytics, UTM y enlaces de tienda.
-// Ejecutar: node --test tests/
-import { test } from "node:test";
+// /wallet: solicitud de tarjeta, medición y correo de descarga con atribución.
+// Ejecutar: node --test tests/*.test.mjs
+import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vm from "node:vm";
+import { storeLinks, buildWalletDownloadEmail, IOS_URL } from "../lib/wallet-card.js";
+
+process.env.KV_REST_API_URL = "https://kv.test";
+process.env.KV_REST_API_TOKEN = "tok";
+process.env.RESEND_API_KEY = "re_test";
+process.env.MAIL_FROM = "GameLobby <hola@test.dev>";
+process.env.LEADS_ADMIN_TOKEN = "adm";
+const { default: lead } = await import("../api/lead.js");
+const { default: leads } = await import("../api/leads.js");
 
 const html = readFileSync(new URL("../wallet.html", import.meta.url), "utf8");
+const org = readFileSync(new URL("../organizadores.html", import.meta.url), "utf8");
+const CAMPANA = { utm_source: "instagram", utm_medium: "organic", utm_campaign: "billetera-lanzamiento-7d", utm_content: "reel1" };
+const ana = { type: "wallet_card", name: "Ana Pérez", email: "Ana@correo.com", country: "Panamá", phone: "+507 6000 0000", os: "android", ...CAMPANA };
 
-const IOS_FALLBACK = "https://apps.apple.com/pa/app/gamelobby-wallet/id6736785205";
-const ANDROID_FALLBACK = "https://play.google.com/store/apps/details?id=com.versatec.carddashgamer";
-const CAMPANA = "utm_source=instagram&utm_medium=organic&utm_campaign=billetera-lanzamiento-7d&utm_content=reel1";
-
-function extractStoreScripts(source) {
-  const queue = source.match(/<script>\s*\/\/ Cola de Vercel Analytics:[\s\S]*?<\/script>/);
-  const stores = source.match(/<script>\s*\/\/ ===== Tiendas:[\s\S]*?<\/script>/);
-  assert.ok(queue, "falta el script de cola de Vercel Analytics");
-  assert.ok(stores, "falta el script de tiendas y medición");
-  return [queue[0], stores[0]].map((block) => block.replace(/^<script>/, "").replace(/<\/script>$/, ""));
+// KV y Resend simulados en memoria.
+let db, mails, mailOk, pushOk;
+beforeEach(() => {
+  db = { idx: new Set(), list: [], sent: {} }; mails = []; mailOk = true; pushOk = true;
+  globalThis.fetch = async (url, opts) => {
+    const b = JSON.parse(opts.body);
+    if (String(url).includes("resend.com")) { mails.push(b); return { ok: mailOk, status: mailOk ? 200 : 429, text: async () => "" }; }
+    const [cmd, , k, v] = b;
+    let result = 1, ok = true;
+    if (cmd === "SADD") { result = db.idx.has(k) ? 0 : 1; db.idx.add(k); }
+    if (cmd === "SREM") db.idx.delete(k);
+    if (cmd === "RPUSH") { ok = pushOk; if (ok) db.list.push(k); }
+    if (cmd === "LRANGE") result = db.list;
+    if (cmd === "LREM") db.list = db.list.filter((x) => x !== v);
+    if (cmd === "HSETNX") { result = k in db.sent ? 0 : 1; if (result) db.sent[k] = v; }
+    if (cmd === "HSET") db.sent[k] = v;
+    if (cmd === "HDEL") delete db.sent[k];
+    if (cmd === "HGETALL") result = Object.entries(db.sent).flat();
+    return { ok, status: ok ? 200 : 500, json: async () => ({ result }) };
+  };
+});
+function run(handler, method, body, extra = {}) {
+  return new Promise((resolve) => {
+    const res = { setHeader() {}, status(c) { this.code = c; return this; }, json(o) { resolve({ code: this.code, body: o }); } };
+    handler({ method, body, headers: { "x-admin-token": "adm" }, query: { token: "adm", type: "wallet_card" }, ...extra }, res);
+  });
 }
+const send = (extra) => run(leads, "POST", { action: "send_wallet", emails: ["ana@correo.com"], ...extra });
 
-function runWallet({ search = "", userAgent = "Mozilla/5.0", withVa = false } = {}) {
-  const hrefs = {
-    ios: IOS_FALLBACK,
-    android: ANDROID_FALLBACK,
-  };
-  const listeners = {};
-  let replaced = null;
-  const events = [];
-  const sandbox = {
-    URLSearchParams,
-    encodeURIComponent,
-    String,
-    location: {
-      search,
-      replace(url) {
-        replaced = url;
-      },
-    },
-    navigator: { userAgent },
-    document: {
-      getElementById(id) {
-        return {
-          get href() {
-            return hrefs[id];
-          },
-          set href(value) {
-            hrefs[id] = value;
-          },
-        };
-      },
-      addEventListener(type, fn) {
-        listeners[type] = fn;
-      },
-    },
-  };
-  sandbox.window = sandbox;
-  if (withVa) {
-    sandbox.va = function (type, payload) {
-      events.push([type, payload]);
-    };
+test("ninguna página pública enlaza a las tiendas: se pasa por la solicitud", () => {
+  for (const page of [html, org]) assert.doesNotMatch(page, /apps\.apple\.com|play\.google\.com/);
+  assert.doesNotMatch(html, /location\.replace/);
+  assert.match(html, /id="solicitar"/);
+  for (const n of ["name", "email", "country", "phone", "os"]) assert.match(html, new RegExp(`name="${n}"`));
+});
+
+test("la solicitud guarda todos los datos con UTM y confirma sin enlace de descarga", async () => {
+  const r = await run(lead, "POST", ana);
+  assert.equal(r.body.stored, true);
+  const saved = JSON.parse(db.list[0]);
+  for (const k of ["name", "email", "country", "phone", "os", "utm_source", "utm_campaign"]) assert.equal(saved[k], ana[k]);
+  assert.equal(mails.length, 1);
+  assert.match(mails[0].subject, /se está imprimiendo/);
+  assert.doesNotMatch(mails[0].text + mails[0].html, /apps\.apple|play\.google|undefined|null/);
+});
+
+test("faltan país, teléfono o sistema: 400 y no se guarda", async () => {
+  for (const bad of [{ country: "" }, { phone: "123" }, { os: "windows" }]) {
+    assert.equal((await run(lead, "POST", { ...ana, ...bad })).code, 400);
   }
-  vm.createContext(sandbox);
-  for (const script of extractStoreScripts(html)) vm.runInContext(script, sandbox);
-  return {
-    hrefs,
-    replaced,
-    events,
-    vaq: sandbox.vaq || [],
-    click(ev) {
-      listeners.click({
-        target: {
-          closest(sel) {
-            return sel === "[data-ev]" ? { dataset: { ev } } : null;
-          },
-        },
-      });
-    },
-  };
-}
-
-test("el HTML estático deja los enlaces reales de App Store Panamá y Google Play", () => {
-  assert.match(html, new RegExp(`id="ios" href="${IOS_FALLBACK}"`));
-  assert.match(html, new RegExp(`id="android" href="${ANDROID_FALLBACK.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.doesNotMatch(html, /id="ios" href="#"/);
-  assert.doesNotMatch(html, /id="android" href="#"/);
+  assert.equal(db.list.length, 0);
 });
 
-test("APPLE_PT queda vacío y comentado para pegar el token sin tocar lógica", () => {
-  assert.match(html, /var APPLE_PT = '';/);
-  assert.match(html, /Provider Token \(pt\) de App Store Connect/);
-  assert.match(html, /\/pa\/ solo elige la tienda de App Store/);
+test("si no se pudo guardar, el reintento sí se guarda", async () => {
+  pushOk = false;
+  assert.equal((await run(lead, "POST", ana)).body.stored, false);
+  pushOk = true;
+  const r = await run(lead, "POST", ana);
+  assert.equal(r.body.duplicate, false);
+  assert.equal(db.list.length, 1);
 });
 
-test("la cola de Vercel Analytics se inicializa antes de disparar wallet_landing_view", () => {
-  const queueAt = html.indexOf("window.vaq");
-  const viewAt = html.indexOf("track('wallet_landing_view'");
-  const insightsAt = html.indexOf('<script defer src="/_vercel/insights/script.js">');
-  assert.ok(queueAt > 0 && viewAt > queueAt, "la cola debe existir antes del evento de vista");
-  assert.ok(insightsAt > viewAt, "el evento de vista sigue ocurriendo antes del script defer");
-  assert.match(html, /<script defer src="\/_vercel\/insights\/script.js"><\/script>/);
+test("envío de la descarga: una sola vez, con la tienda de su teléfono, y se ve en el panel", async () => {
+  await run(lead, "POST", ana);
+  let r = await send();
+  assert.ok(r.body.sent["ana@correo.com"]);
+  assert.match(mails[1].text, /actívala/);
+  assert.match(mails[1].html, /Descargar en Google Play/);
+  r = await send();
+  assert.deepEqual(r.body.skipped, ["ana@correo.com"]);
+  assert.equal(mails.length, 2);
+  await send({ resend: true });
+  assert.equal(mails.length, 3);
+  const list = await run(leads, "GET");
+  assert.ok(list.body.items[0].downloadSentAt);
 });
 
-test("con UTM de campaña, iOS y Android conservan fuente, campaña y contenido", () => {
-  const page = runWallet({ search: `?${CAMPANA}` });
-  assert.equal(
-    page.hrefs.ios,
-    `${IOS_FALLBACK}?ct=instagram-billetera-lanzamiento-7d-reel1&mt=8`,
-  );
-  const android = new URL(page.hrefs.android);
-  assert.equal(android.origin + android.pathname, "https://play.google.com/store/apps/details");
-  assert.equal(android.searchParams.get("id"), "com.versatec.carddashgamer");
-  const referrer = new URLSearchParams(android.searchParams.get("referrer"));
-  assert.equal(referrer.get("utm_source"), "instagram");
-  assert.equal(referrer.get("utm_medium"), "organic");
-  assert.equal(referrer.get("utm_campaign"), "billetera-lanzamiento-7d");
-  assert.equal(referrer.get("utm_content"), "reel1");
+test("si el correo falla, la solicitud sigue pendiente", async () => {
+  await run(lead, "POST", ana);
+  mailOk = false;
+  assert.deepEqual((await send()).body.failed, ["ana@correo.com"]);
+  assert.deepEqual(db.sent, {});
 });
 
-test("Android incluye utm_term en el referrer cuando viene en la URL", () => {
-  const page = runWallet({ search: `?${CAMPANA}&utm_term=wallet+panama` });
-  const referrer = new URLSearchParams(new URL(page.hrefs.android).searchParams.get("referrer"));
-  assert.equal(referrer.get("utm_term"), "wallet panama");
-  assert.equal(referrer.get("utm_campaign"), "billetera-lanzamiento-7d");
+test("enviar exige el token y nunca escribe a correos que no solicitaron", async () => {
+  assert.equal((await run(leads, "POST", { action: "send_wallet", emails: ["ana@correo.com"] }, { headers: {} })).code, 401);
+  assert.deepEqual((await send()).body.skipped, ["ana@correo.com"]);
+  assert.equal(mails.length, 0);
 });
 
-test("si ct supera 40 caracteres, se conserva la campaña y no se corta a ciegas", () => {
-  const page = runWallet({
-    search: "?utm_source=instagram_stories_organico&utm_campaign=billetera-lanzamiento-7d&utm_content=reel1",
-  });
-  const ct = new URL(page.hrefs.ios).searchParams.get("ct");
-  assert.ok(ct.length <= 40, ct);
-  assert.match(ct, /billetera-lanzamiento-7d/);
-  assert.notEqual(ct, "instagram_stories_organico-billetera-la");
+test("borrar una solicitud permite volver a pedirla", async () => {
+  await run(lead, "POST", ana);
+  await run(leads, "DELETE", { type: "wallet_card", raw: db.list[0] });
+  assert.equal(db.list.length, 0);
+  assert.equal((await run(lead, "POST", ana)).body.duplicate, false);
 });
 
-test("wallet_landing_view y wallet_cta se encolan con UTM aunque window.va aún no exista", () => {
-  const page = runWallet({ search: `?${CAMPANA}` });
-  assert.equal(page.vaq.length, 1);
-  assert.equal(page.vaq[0][0], "event");
-  assert.equal(page.vaq[0][1].name, "wallet_landing_view");
-  assert.deepEqual({ ...page.vaq[0][1].data }, {
-    os: "desktop",
-    src: "instagram",
-    camp: "billetera-lanzamiento-7d",
-    utm_source: "instagram",
-    utm_medium: "organic",
-    utm_campaign: "billetera-lanzamiento-7d",
-    utm_content: "reel1",
-  });
-  page.click("store_ios");
-  assert.equal(page.vaq.length, 2);
-  assert.equal(page.vaq[1][1].name, "wallet_cta");
-  assert.equal(page.vaq[1][1].data.where, "store_ios");
-  assert.equal(page.vaq[1][1].data.utm_campaign, "billetera-lanzamiento-7d");
-  assert.equal(page.vaq[1][1].data.utm_content, "reel1");
-  assert.equal(page.vaq[1][1].data.utm_source, "instagram");
-  assert.equal(page.vaq[1][1].data.utm_medium, "organic");
+test("los enlaces del correo conservan la atribución de campaña", () => {
+  const l = storeLinks({ ...CAMPANA, utm_term: "wallet panama" });
+  assert.equal(l.ios, `${IOS_URL}?ct=instagram-billetera-lanzamiento-7d-reel1&mt=8`);
+  const a = new URL(l.android);
+  assert.equal(a.searchParams.get("id"), "com.versatec.carddashgamer");
+  const ref = new URLSearchParams(a.searchParams.get("referrer"));
+  assert.equal(ref.get("utm_campaign"), CAMPANA.utm_campaign);
+  assert.equal(ref.get("utm_content"), "reel1");
+  assert.equal(ref.get("utm_term"), "wallet panama");
+  const ct = new URL(storeLinks({ ...CAMPANA, utm_source: "instagram_stories_organico" }).ios).searchParams.get("ct");
+  assert.ok(ct.length <= 40 && ct.includes(CAMPANA.utm_campaign), ct);
 });
 
-test("si Vercel Analytics ya cargó, los eventos se envían directo", () => {
-  const page = runWallet({ search: `?${CAMPANA}`, withVa: true });
-  assert.equal(page.events[0][1].name, "wallet_landing_view");
-  page.click("hero");
-  assert.equal(page.events[1][1].name, "wallet_cta");
-  assert.equal(page.events[1][1].data.where, "hero");
+test("el correo escapa el nombre", () => {
+  assert.doesNotMatch(buildWalletDownloadEmail({ name: "<b>x</b>", os: "ios" }).html, /<b>x/);
 });
 
-test("?descargar=1 redirige a la tienda enriquecida según os o el user agent", () => {
-  const ios = runWallet({
-    search: `?descargar=1&os=ios&${CAMPANA}`,
-    userAgent: "Mozilla/5.0",
-  });
-  assert.equal(ios.replaced, ios.hrefs.ios);
-  const android = runWallet({
-    search: `?descargar=1&${CAMPANA}`,
-    userAgent: "Mozilla/5.0 (Linux; Android 14)",
-  });
-  assert.equal(android.replaced, android.hrefs.android);
-  const desktop = runWallet({ search: `?descargar=1&${CAMPANA}` });
-  assert.equal(desktop.replaced, null);
+test("la cola de Vercel Analytics se inicializa antes de wallet_landing_view", () => {
+  const queueAt = html.indexOf("window.vaq"), viewAt = html.indexOf("track('wallet_landing_view'");
+  assert.ok(queueAt > 0 && viewAt > queueAt);
+  assert.ok(html.indexOf('<script defer src="/_vercel/insights/script.js">') > viewAt);
 });
 
 test("la landing conserva anclas, animaciones y el parámetro os", () => {

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wallet GameLobby · Tu juego ahora paga</title>
-<meta name="description" content="La Wallet GameLobby con tarjeta Mastercard: cobra tus premios, paga torneos, compra en línea y suma XP que se canjea por recompensas. Sin cuenta de banco, solo con tu cédula.">
+<meta name="description" content="La Wallet GameLobby con tarjeta Mastercard: cobra tus premios, paga torneos, compra en línea y suma XP que se canjea por recompensas. Solicítala aquí, sin cuenta de banco, solo con tu cédula.">
 <meta name="theme-color" content="#05040c">
 <meta property="og:title" content="Wallet GameLobby · Tu juego ahora paga">
-<meta property="og:description" content="Tarjeta Mastercard, premios al instante y XP que se canjea por recompensas. Descárgala solo con tu cédula.">
+<meta property="og:description" content="Tarjeta Mastercard, premios al instante y XP que se canjea por recompensas. Solicítala solo con tu cédula.">
 <meta property="og:image" content="https://www.gamelobby.live/assets/logo-full-color.png">
 <link rel="icon" href="assets/logo-symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,15 +151,48 @@ section.pad{padding:120px 0}
 .idsteps b{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 20px var(--disp);background:linear-gradient(135deg,var(--cyan),var(--pink))}
 .idsteps span{font-weight:800;font-size:17px}
 .idsteps small{display:block;color:var(--muted);font-weight:500;font-size:14px}
-.stores{display:flex;flex-wrap:wrap;gap:12px}
-.store{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 18px;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,.25);text-decoration:none;min-width:200px;transition:border-color .2s,transform .2s}
-.store:hover{border-color:var(--cyan);transform:translateY(-2px)}
-.store svg{width:28px;height:28px}
-.store span{display:flex;flex-direction:column;line-height:1.1;font-weight:800;font-size:19px}
-.store small{font-weight:500;font-size:11px;color:var(--muted)}
-.qrbox{display:none;align-items:center;gap:16px;margin-top:22px;color:var(--muted);font-size:14px}
-.qrbox img{width:96px;padding:8px;background:#fff;border-radius:12px}
-@media(min-width:1024px){.qrbox{display:flex}}
+.req{scroll-margin-top:122px;padding:28px;border-radius:26px;background:rgba(8,7,20,.72);border:1px solid rgba(0,171,235,.35);box-shadow:0 30px 90px -40px rgba(0,171,235,.7);max-width:560px}
+.req [hidden]{display:none}
+.req form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.req .f{display:grid;gap:7px;min-width:0;border:0;margin:0;padding:0;align-content:start}
+.req .f label,.req legend{font:700 14px var(--body);padding:0}
+.req .f>input,.req select{width:100%;height:50px;padding:0 14px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:#16132c;color:var(--text);font:500 16px var(--body)}
+.req ::placeholder{color:#8a85ab;opacity:1}
+.req .bad>input,.req .bad select,.req .osf.bad span{border-color:#ff6b8b}
+.req .osf{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+.req .osf legend{margin-bottom:7px}
+.req .osf label{position:relative;cursor:pointer}
+.req .osf input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.req .osf span{display:grid;place-items:center;height:50px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:#16132c;font-weight:800}
+.req .osf input:checked+span{border-color:var(--cyan);background:rgba(0,171,235,.2);box-shadow:inset 0 0 0 1px var(--cyan)}
+.req .osf input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:3px}
+.req .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.req .consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.req .consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--cyan)}
+.req .rerr{grid-column:1/-1;color:#ff8fa6;font-weight:700;font-size:14px}
+.req .rerr:empty{display:none}
+.req .btn{grid-column:1/-1}
+.req .btn[disabled]{opacity:.6;cursor:wait}
+.req .fine{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.reqok{text-align:center;outline:0}
+.reqok h3{font-size:clamp(28px,3.4vw,38px);margin:26px 0 12px}
+.reqok p{color:var(--muted);overflow-wrap:anywhere}
+.reqok p b{color:var(--text)}
+.reqok .fine{margin-top:12px}
+.printer{width:min(300px,100%);margin:0 auto}
+.printer .slot{height:16px;border-radius:10px;background:linear-gradient(#35305e,#15122b);box-shadow:0 0 24px rgba(0,171,235,.5);position:relative;z-index:1}
+.printer .out{overflow:hidden;padding:0 16px 14px;margin-top:-6px}
+.pcard{position:relative;aspect-ratio:1.586;border-radius:0 0 16px 16px;padding:22px 18px 16px;display:flex;flex-direction:column;text-align:left;background:linear-gradient(135deg,var(--cyan),var(--violet) 50%,var(--pink));animation:printc 3.2s steps(22) both}
+.pcard b{font:700 19px var(--disp)}
+.pcard i{width:36px;height:27px;border-radius:7px;background:linear-gradient(135deg,#ffe08a,#c99a2e);margin-top:14px}
+.pcard span{margin-top:auto;font:600 15px var(--disp);max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard img{position:absolute;right:16px;bottom:16px}
+@keyframes printc{from{transform:translateY(-100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pcard{animation:none}}
+.dl .idsteps{margin:76px auto 26px;max-width:520px}
+.dl .tip{margin:0 auto}
+.dl .wrap{align-items:start}
+@media(max-width:560px){.req{padding:22px 18px}.req form{grid-template-columns:1fr}}
 
 .phone{position:relative;width:min(330px,80vw);aspect-ratio:9/19.2;margin:0 auto;border-radius:48px;padding:12px;background:linear-gradient(160deg,#2b2750,#0d0b1d);box-shadow:0 0 0 2px rgba(255,255,255,.08),0 60px 120px -30px rgba(123,108,255,.6),0 30px 80px -30px rgba(201,0,135,.6);transform:perspective(1200px) rotateY(-14deg) rotateX(6deg);transition:transform .4s}
 @media(hover:hover){.phone:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg)}}
@@ -323,10 +356,10 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
     <nav>
       <a href="#beneficios">Beneficios</a>
       <a href="#links-de-pago">Links de pago</a>
-      <a href="#descargar">Cómo abrirla</a>
+      <a href="#descargar">Cómo pedirla</a>
       <a href="#xp">XP</a>
       <a href="#faq">Preguntas</a>
-      <a class="btn btn-main btn-sm" href="#descargar" data-ev="nav">Descárgala</a>
+      <a class="btn btn-main btn-sm" href="#solicitar" data-ev="nav">Solicítala</a>
     </nav>
   </div>
 </header>
@@ -339,14 +372,14 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
       <h1><span class="l"><span>Tu juego</span></span><span class="l"><span class="grad">ahora paga.</span></span></h1>
       <p class="lead">Cobra tus premios al instante, entra a torneos, compra en línea con tu <b>tarjeta Mastercard</b> y suma <b>XP</b> cada vez que juegas.</p>
       <div class="cta">
-        <a class="btn btn-main" href="#descargar" data-ev="hero">Descárgala solo con tu cédula
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v13M6 12l6 6 6-6"/></svg></a>
+        <a class="btn btn-main" href="#solicitar" data-ev="hero">Solicítala aquí
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></a>
         <a class="btn btn-ghost" href="#historia">Mira cómo funciona</a>
       </div>
       <div class="chips">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Sin cuenta de banco</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Solo tu cédula</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Gratis descargarla</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Solicitarla es gratis</span>
       </div>
     </div>
   </div>
@@ -465,20 +498,36 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
 <section class="dl" id="descargar" data-card="hide">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Descárgala aquí</span>
-      <h2>Solo con tu <span class="grad">cédula.</span> Ya.</h2>
-      <p class="lead">Sin cuenta de banco, sin papeleo, sin ir a una sucursal. Si tienes cédula y celular, en minutos tienes tu Wallet.</p>
-      <div class="idsteps">
-        <div><b>1</b><span>Descarga la app gratis<small>App Store o Google Play</small></span></div>
-        <div><b>2</b><span>Escanea tu cédula<small>Verificas tu identidad desde el celular</small></span></div>
-        <div><b>3</b><span>Activa tu Mastercard y juega<small>Recarga saldo y entra a tu primer torneo</small></span></div>
+      <span class="eyebrow">Solicítala aquí</span>
+      <h2>Tu tarjeta, solo con tu <span class="grad">cédula.</span></h2>
+      <p class="lead">Sin cuenta de banco, sin papeleo, sin ir a una sucursal. Déjanos tus datos y te la mandamos a tu correo.</p>
+      <div class="req" id="solicitar">
+        <form id="req-form" novalidate>
+          <div class="f"><label for="rq-name">Tu nombre</label><input id="rq-name" name="name" autocomplete="name" maxlength="200" placeholder="Nombre y apellido" required></div>
+          <div class="f"><label for="rq-email">Tu correo</label><input id="rq-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="gamer@correo.com" required></div>
+          <div class="f"><label for="rq-country">Tu país</label>
+            <select id="rq-country" name="country" required>
+              <option value="" disabled selected>Elige tu país</option>
+              <option data-cc="+502">Guatemala</option><option data-cc="+503">El Salvador</option><option data-cc="+504">Honduras</option><option data-cc="+505">Nicaragua</option><option data-cc="+506">Costa Rica</option><option data-cc="+507">Panamá</option><option data-cc="+52">México</option><option data-cc="+57">Colombia</option><option data-cc="">Otro</option>
+            </select></div>
+          <div class="f"><label for="rq-phone">Tu teléfono</label><input id="rq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="60" placeholder="+507 6000 0000" required></div>
+          <fieldset class="f osf"><legend>¿Qué celular usas?</legend>
+            <label><input type="radio" name="os" value="ios" required><span>iPhone</span></label>
+            <label><input type="radio" name="os" value="android"><span>Android</span></label>
+          </fieldset>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" name="consentMarketing" value="1"><span>Quiero recibir novedades de GameLobby por correo (opcional).</span></label>
+          <p class="rerr" id="req-err" role="alert"></p>
+          <button class="btn btn-main" type="submit">Solicitar mi tarjeta</button>
+          <p class="fine">Usamos tus datos solo para gestionar tu solicitud y enviarte tu Wallet.</p>
+        </form>
+        <div class="reqok" id="req-ok" tabindex="-1" hidden>
+          <div class="printer" aria-hidden="true"><div class="slot"></div><div class="out"><div class="pcard"><b>GameLobby</b><i></i><span id="ok-card"></span><img src="assets/mastercard-symbol.svg" alt="" width="39" height="24"></div></div></div>
+          <h3>¡Tu tarjeta se está <span class="grad">imprimiendo!</span></h3>
+          <p>Va en camino a tu correo, <b id="ok-mail"></b>. Ahí te mandamos el enlace para descargarla en tu <span id="ok-os"></span>.</p>
+          <p class="fine">Mantente alerta y revisa también tu carpeta de spam.</p>
+        </div>
       </div>
-      <p class="tip" id="codigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>¿No te llegó el código de verificación?</b> Revisa la carpeta de <b>spam</b> o correo no deseado de tu email. Si está ahí, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada.</span></p>
-      <div class="stores">
-        <a class="store" id="ios" href="https://apps.apple.com/pa/app/gamelobby-wallet/id6736785205" data-ev="store_ios"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg><span><small>Descárgala en</small>App Store</span></a>
-        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.versatec.carddashgamer" data-ev="store_android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12l-9.8 9.7c-.35-.2-.6-.6-.6-1.1V3.4c0-.5.25-.9.6-1.1z"/><path fill="#00f076" d="m16.8 8.6-3.4 3.4-9.8-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#ff3a44" d="m16.8 15.4-12 6.3c-.4.2-.9.2-1.2 0l9.8-9.7z"/><path fill="#ffd500" d="m20.4 10.5-3.6-1.9-3.4 3.4 3.4 3.4 3.6-1.9c.9-.5.9-1.5 0-2z"/></svg><span><small>Disponible en</small>Google Play</span></a>
-      </div>
-      <div class="qrbox"><img src="assets/wallet-qr.svg" alt="Código QR para descargar la Wallet GameLobby">¿Estás en la compu? Escanea con tu celular y descárgala.</div>
     </div>
     <div class="rv">
       <div class="phone" aria-label="Así se abre la Wallet en la app">
@@ -505,6 +554,12 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
         </div>
         <div class="dots"><i class="on"></i><i></i><i></i></div>
       </div>
+      <div class="idsteps">
+        <div><b>1</b><span>Solicita tu tarjeta<small>Déjanos tus datos, toma un minuto</small></span></div>
+        <div><b>2</b><span>Revisa tu correo<small>Te mandamos el enlace para tu iPhone o Android</small></span></div>
+        <div><b>3</b><span>Escanea tu cédula y juega<small>Activas tu Mastercard y entras a tu primer torneo</small></span></div>
+      </div>
+      <p class="tip" id="codigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>¿No te llegó nuestro correo o el código de verificación?</b> Revisa la carpeta de <b>spam</b> o correo no deseado de tu email. Si está ahí, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada.</span></p>
     </div>
   </div>
 </section>
@@ -586,10 +641,11 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que todos preguntan</h2></div>
     <div class="faq">
+      <details><summary>¿Cómo pido mi tarjeta?</summary><p>Llena la <a href="#solicitar" style="color:var(--cyan)">solicitud</a> con tu nombre, correo, país, teléfono y si usas iPhone o Android. Cuando tu tarjeta esté lista te mandamos un correo con el enlace para descargar la Wallet y activarla con tu cédula.</p></details>
       <details><summary>No me llegó el código de verificación, ¿qué hago?</summary><p>Revisa la carpeta de spam o correo no deseado de tu email: a veces el código cae ahí. Si lo encuentras, márcalo como "No es spam" para que los próximos correos te lleguen a la bandeja de entrada. Revisa también que escribiste bien tu correo en la app y espera un par de minutos antes de pedir otro código.</p></details>
       <details><summary>¿Cómo recargo mi Wallet con otra tarjeta?</summary><p>Con un link de pago. En tu Wallet generas un link con el monto que quieres, lo compartes y quien lo abra paga con su tarjeta de crédito o débito. El monto completo cae en tu Wallet. Sirve para recargarte con tu propia tarjeta o para que alguien te mande un regalo.</p></details>
       <details><summary>¿Necesito una cuenta de banco?</summary><p>No. La Wallet GameLobby funciona sin cuenta bancaria. Solo necesitas tu cédula y un celular.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Descargar la app y abrir tu Wallet es gratis. La emisión de la tarjeta tiene un cargo básico, que ves en la app antes de pedirla.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Solicitarla, descargar la app y abrir tu Wallet es gratis. La emisión de la tarjeta tiene un cargo básico, que ves en la app antes de confirmarla.</p></details>
       <details><summary>¿Dónde puedo usar la tarjeta?</summary><p>En compras en línea donde acepten Mastercard: tiendas de juegos, suscripciones, recargas y más.</p></details>
       <details><summary>¿Cómo cobro los premios de un torneo?</summary><p>Si ganas un torneo en GameLobby, el premio se deposita directo en tu Wallet. Desde ahí lo usas con tu tarjeta o lo envías.</p></details>
       <details><summary>¿Qué es el XP y cómo lo canjeo?</summary><p>Es el programa de recompensas de GameLobby: sumas XP al jugar, pagar y cumplir misiones, y lo canjeas en la Loot Shop por recargas, descuentos y experiencias.</p></details>
@@ -602,8 +658,8 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
 <section class="final" data-card="final">
   <div class="wrap inner">
     <h2 class="rv">Juega. Gana. <span class="grad">Cobra.</span></h2>
-    <p class="rv">Descarga la Wallet GameLobby gratis y activa tu Mastercard solo con tu cédula.</p>
-    <div class="rv"><a class="btn btn-main" href="#descargar" data-ev="final">Descargar la Wallet</a></div>
+    <p class="rv">Solicita tu tarjeta GameLobby y actívala solo con tu cédula.</p>
+    <div class="rv"><a class="btn btn-main" href="#solicitar" data-ev="final">Solicítala aquí</a></div>
   </div>
 </section>
 </main>
@@ -615,7 +671,7 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn btn-main" href="#descargar" data-ev="sticky">Descárgala solo con tu cédula</a></div>
+<div class="mcta" id="mcta"><a class="btn btn-main" href="#solicitar" data-ev="sticky">Solicítala aquí</a></div>
 
 <script>
 // Cola de Vercel Analytics: /_vercel/insights/script.js usa defer, así que
@@ -623,54 +679,11 @@ footer a{color:var(--muted);text-decoration:none;margin-left:18px}
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script>
-// ===== Tiendas: URLs oficiales de la ficha de la app =====
-// iOS: vitrina de Panamá para el arranque de la campaña (evita el 301 de Apple hacia /us/).
-// La Wallet sigue disponible para Centroamérica; /pa/ solo elige la tienda de App Store.
-var IOS_URL = 'https://apps.apple.com/pa/app/gamelobby-wallet/id6736785205';
-var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.versatec.carddashgamer';
-// Provider Token (pt) de App Store Connect. El lunes se pega aquí, entre las comillas, sin tocar la lógica.
-// Dónde copiarlo: App Store Connect → Analytics → Fuentes → Campañas.
-// Con pt + ct, Apple atribuye descargas por campaña. Si queda vacío, el enlace iOS sale sin pt.
-var APPLE_PT = '';
+// ===== Solicitud de tarjeta =====
+// La página no enlaza a las tiendas: primero se guardan los datos (/api/lead, tipo wallet_card)
+// y el enlace de descarga llega por correo. Los enlaces y su atribución viven en lib/wallet-card.js.
 (function(){
   var q = new URLSearchParams(location.search);
-  // UTM de la visita (con valores por defecto para tráfico directo)
-  var utm = {
-    utm_source: q.get('utm_source') || 'gamelobby.live',
-    utm_medium: q.get('utm_medium') || 'landing',
-    utm_campaign: q.get('utm_campaign') || 'wallet',
-    utm_content: q.get('utm_content') || '',
-    utm_term: q.get('utm_term') || ''
-  };
-  // Android: Google Play pasa "referrer" a la app (Install Referrer API, Firebase y Play Console lo leen)
-  var ref = Object.keys(utm).filter(function(k){ return utm[k]; }).map(function(k){ return k + '=' + encodeURIComponent(utm[k]); }).join('&');
-  var andHref = ANDROID_URL + '&referrer=' + encodeURIComponent(ref);
-  // iOS: Apple atribuye con ct (máx. 40 caracteres) + pt (provider token).
-  // Si el total supera 40, se recorta primero utm_content y después utm_source,
-  // conservando utm_campaign completa (p. ej. billetera-lanzamiento-7d).
-  function appleCt(source, campaign, content){
-    function clean(v){ return String(v || '').replace(/[^\w.-]+/g, '_'); }
-    var src = clean(source), camp = clean(campaign), cnt = clean(content);
-    var full = [src, camp, cnt].filter(Boolean).join('-');
-    if (!full) return 'wallet';
-    if (full.length <= 40) return full;
-    if (camp && camp.length <= 40) {
-      var withSource = [src, camp].filter(Boolean).join('-');
-      if (withSource.length <= 40) {
-        if (!cnt) return withSource;
-        var room = 40 - withSource.length - 1;
-        return room > 0 ? withSource + '-' + cnt.slice(0, room) : withSource;
-      }
-      if (!src) return camp;
-      var srcRoom = 40 - camp.length - 1;
-      return srcRoom > 0 ? src.slice(0, srcRoom) + '-' + camp : camp;
-    }
-    return (camp || full).slice(0, 40);
-  }
-  var ct = appleCt(utm.utm_source, utm.utm_campaign, utm.utm_content);
-  var iosHref = IOS_URL + '?ct=' + encodeURIComponent(ct) + '&mt=8' + (APPLE_PT ? '&pt=' + encodeURIComponent(APPLE_PT) : '');
-  document.getElementById('ios').href = iosHref;
-  document.getElementById('android').href = andHref;
   var ua = navigator.userAgent || '';
   var os = q.get('os') || (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? 'ios' : /Android/i.test(ua) ? 'android' : '');
   function utmPayload(base){
@@ -692,7 +705,80 @@ var APPLE_PT = '';
     var a = e.target.closest('[data-ev]');
     if (a) track('wallet_cta', utmPayload({ where: a.dataset.ev, os: os || 'desktop', src: q.get('utm_source') || '' }));
   });
-  if (q.get('descargar') === '1') { if (os === 'ios') location.replace(iosHref); else if (os === 'android') location.replace(andHref); }
+  var form = document.getElementById('req-form'), box = document.getElementById('solicitar'),
+      err = document.getElementById('req-err'), btn = form.querySelector('button[type="submit"]'),
+      country = document.getElementById('rq-country'), phone = document.getElementById('rq-phone');
+  // Marca el sistema del celular; en compu lo elige la persona.
+  var pre = form.querySelector('[name="os"][value="' + (os === 'ios' || os === 'android' ? os : '-') + '"]');
+  if (pre) pre.checked = true;
+  // El QR (?descargar=1) y los enlaces con ?os= llegan directo a la solicitud.
+  if (q.get('descargar') === '1' || q.get('os')) addEventListener('load', function(){ box.scrollIntoView(); });
+  // Pone el código del país sin pisar un número ya escrito.
+  country.addEventListener('change', function(){
+    var cc = country.options[country.selectedIndex].getAttribute('data-cc');
+    if (/^(\+\d{0,3})?\s*$/.test(phone.value)) phone.value = cc ? cc + ' ' : '';
+  });
+  function check(){
+    var d = Object.fromEntries(new FormData(form).entries()), first = null;
+    var cc = country.selectedIndex > 0 ? country.options[country.selectedIndex].getAttribute('data-cc') : '';
+    var digits = String(d.phone || '').trim();
+    if (cc && digits.indexOf(cc) === 0) digits = digits.slice(cc.length);
+    var ok = {
+      name: !!String(d.name || '').trim(),
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim()),
+      country: !!d.country,
+      phone: digits.replace(/\D/g, '').length >= 7,
+      os: !!d.os
+    };
+    Object.keys(ok).forEach(function(k){
+      var el = form.querySelector('[name="' + k + '"]');
+      el.closest('.f').classList.toggle('bad', !ok[k]);
+      if (ok[k]) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+      if (!ok[k] && !first) first = el;
+    });
+    if (first) {
+      err.textContent = { name: 'Escribe tu nombre.', email: 'Revisa tu correo: ahí te mandamos la tarjeta.', country: 'Elige tu país.',
+        phone: 'Escribe tu teléfono completo.', os: 'Elige si usas iPhone o Android.' }[first.name];
+      first.focus();
+      return null;
+    }
+    return d;
+  }
+  // Al corregir un campo se le quita el aviso de error.
+  ['input', 'change'].forEach(function(t){ form.addEventListener(t, function(e){
+    var f = e.target.closest('.f');
+    if (f && f.classList.contains('bad')) { f.classList.remove('bad'); err.textContent = ''; f.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid'); }
+  }); });
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    err.textContent = '';
+    var d = check();
+    if (!d) return;
+    d.type = 'wallet_card';
+    d.consentMarketing = !!form.querySelector('[name="consentMarketing"]:checked');
+    d.page = location.pathname;
+    if (q.get('utm_term')) d.utm_term = q.get('utm_term').slice(0, 100);
+    utmPayload(d);
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      var res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      var json = await res.json().catch(function(){ return {}; });
+      if (res.ok && json.ok && json.stored) {
+        if (!json.duplicate) track('wallet_request', utmPayload({ os: d.os, country: d.country }));
+        document.getElementById('ok-card').textContent = d.name.trim();
+        document.getElementById('ok-mail').textContent = d.email.trim();
+        document.getElementById('ok-os').textContent = d.os === 'ios' ? 'iPhone' : 'Android';
+        form.hidden = true;
+        var done = document.getElementById('req-ok');
+        done.hidden = false; box.scrollIntoView(); done.focus({ preventScroll: true });
+        return;
+      }
+      err.textContent = res.status === 400 ? 'Revisa tus datos e inténtalo de nuevo.' : 'No pudimos guardar tu solicitud. Inténtalo de nuevo en unos minutos.';
+    } catch (x) {
+      err.textContent = 'No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.';
+    }
+    btn.disabled = false; btn.textContent = 'Solicitar mi tarjeta';
+  });
 })();
 </script>
 <script>
