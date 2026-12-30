@@ -24,9 +24,10 @@ function findEnv(suffix) {
 
 // Arma el email de bienvenida según el tipo de lead. Voz de marca:
 // español neutral-LATAM, tú informal, sin emoji, em-dashes cerrados.
-// Fuente de verdad (sept 2026): plataforma GameLobby.gg prevista para octubre de 2026;
-// Gamer Wallet con despliegue progresivo entre mediados de octubre y noviembre;
-// GameLobby Xperience en agosto de 2027. Nada de esto se presenta como ya disponible.
+// Fuente de verdad: la solicitud de tarjeta vive en /wallet (tipo wallet_card).
+// La waitlist antigua se conserva en Redis para no borrar datos; su correo ya no
+// promete fechas de octubre–noviembre 2026 y apunta a la solicitud de tarjeta.
+// GameLobby Xperience: agosto de 2027.
 function buildWelcome(lead) {
   const firstName = (lead.name || "").split(/\s+/)[0] || "";
   const hola = firstName ? `Hola ${firstName},` : "Hola,";
@@ -110,14 +111,15 @@ function buildWelcome(lead) {
       html: `<p>${holaHtml}</p><p>${esc(p1)}</p><p>${esc(p2)}</p><p>El equipo de GameLobby</p>`,
     };
   }
-  // waitlist de la Gamer Wallet
+  // waitlist antigua de la Gamer Wallet: se sigue guardando, sin fechas vencidas.
   const place = lead.country ? ` desde ${lead.country}` : "";
-  const p1 = `Ya recibimos tu interés en la Gamer Wallet de GameLobby${place}. Te avisaremos sobre el lanzamiento y los pasos para activarla cuando esté disponible para ti.`;
-  const p2 = "Este registro no activa una cuenta ni garantiza disponibilidad inmediata. La primera etapa se concentra en Centroamérica y México, con despliegue progresivo entre octubre y noviembre de 2026; te informaremos los requisitos y próximos pasos.";
+  const p1 = `Ya recibimos tu interés en la Gamer Wallet de GameLobby${place}.`;
+  const p2 = "Para pedir tu tarjeta GameLobby, entra a https://www.gamelobby.live/wallet y completa la solicitud con tu nombre, correo, país, teléfono y si usas iPhone o Android.";
+  const p3 = "Este registro de interés no activa una cuenta. Te escribiremos con los siguientes pasos.";
   return {
     subject: "Ya recibimos tu interés—GameLobby",
-    text: `${hola}\n\n${p1}\n\n${p2}\n\nEl equipo de GameLobby\n`,
-    html: `<p>${holaHtml}</p><p>${esc(p1)}</p><p>${esc(p2)}</p><p>El equipo de GameLobby</p>`,
+    text: `${hola}\n\n${p1}\n\n${p2}\n\n${p3}\n\nEl equipo de GameLobby\n`,
+    html: `<p>${holaHtml}</p><p>${esc(p1)}</p><p>${esc(p2)}</p><p>${esc(p3)}</p><p>El equipo de GameLobby</p>`,
   };
 }
 

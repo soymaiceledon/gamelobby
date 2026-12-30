@@ -357,6 +357,7 @@ em { font-style: normal; color: var(--gl-pink); }
 .feat { padding: 30px; }
 .feat h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: #fff; margin: 20px 0 10px; }
 .feat p { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--text-3); }
+.feat .btn, .aud .btn { white-space: normal; height: auto; min-height: 48px; padding-block: 12px; text-align: center; }
 .icon-tile.sm-tile { width: 56px; height: 56px; border-radius: 14px; }
 
 /* ---- Audience card ---- */
@@ -735,11 +736,13 @@ em { font-style: normal; color: var(--gl-pink); }
   color: var(--gl-cyan-soft);
 }
 .hero__secondary { margin: 14px 0 0; font-size: 14px; }
+.hero__secondary a,
 .hero__secondary button {
   background: none; border: 0; padding: 0; cursor: pointer;
   font: inherit; color: var(--text-3);
   text-decoration: underline; text-underline-offset: 3px;
 }
+.hero__secondary a:hover,
 .hero__secondary button:hover { color: var(--gl-cyan-soft); }
 .nav__cta { white-space: normal; text-align: center; line-height: 1.15; height: auto; min-height: 38px; padding-top: 8px; padding-bottom: 8px; }
 .nav__menu-waitlist { display: none; }
