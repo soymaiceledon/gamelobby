@@ -54,6 +54,14 @@ test("registro válido: se guarda, se confirma y la bienvenida no imprime variab
   assert.match(sent.text, /torneo de lanzamiento/);
 });
 
+test("waitlist: el correo ya no promete octubre-noviembre 2026 y apunta a /wallet", async () => {
+  await run(lead, "POST", { ...base, type: "waitlist", country: "Panamá" });
+  const sent = calls.find((c) => c.url.includes("resend.com")).body;
+  assert.doesNotMatch(sent.text + sent.html, /octubre y noviembre de 2026|octubre y noviembre/);
+  assert.match(sent.text, /https:\/\/www\.gamelobby\.live\/wallet/);
+  assert.match(sent.html, /https:\/\/www\.gamelobby\.live\/wallet/);
+});
+
 test("consentimiento comercial no se preselecciona: sin marcar queda en false", async () => {
   await run(lead, "POST", { ...base, type: "waitlist" });
   const saved = JSON.parse(calls.find((c) => c.body && c.body[0] === "RPUSH").body[2]);
